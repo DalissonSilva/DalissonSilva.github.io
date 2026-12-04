@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Dálisson Silva — Engenharia de Dados</title>
-<meta name="description" content="Engenheiro de dados full cycle: ingestão, arquitetura medalhão, governança e analytics. Pipelines em produção no setor de saúde suplementar e projetos abertos em Databricks, Snowflake e OCI." />
+<meta name="description" content="Engenheiro de dados na Unimed Maceió: migração de DW, Qlik Cloud e lakehouse Databricks. Especialidade em Saúde Suplementar, Gestão Hospitalar e Indústria de Grande Porte. Projetos abertos em Databricks, Snowflake e OCI." />
 <meta name="theme-color" content="#101010" />
 <meta name="color-scheme" content="dark" />
 <meta property="og:title" content="Dálisson Silva — Engenharia de Dados" />
@@ -437,9 +437,10 @@ a{color:inherit}
       </div>
       <div>
         <p class="hero-lead">
-          Sou Dálisson Silva. Construo e opero pipelines de ponta a ponta — ingestão,
-          arquitetura em camadas, governança e o painel na frente de quem decide.
-          Hoje em saúde suplementar, com um data lake em produção.
+          Sou Dálisson Silva, engenheiro de dados na Unimed Maceió há 4 anos — uma cooperativa
+          com 19 unidades de negócio e mais de 138 mil beneficiários. Construo e opero pipelines
+          de ponta a ponta: ingestão, arquitetura em camadas, governança e o painel na frente de quem decide.
+          Especialidade em Saúde Suplementar, Gestão Hospitalar e Indústria de Grande Porte.
         </p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#projetos">Ver projetos</a>
@@ -497,8 +498,8 @@ a{color:inherit}
     <p class="mono">Ferramentas em produção e em projetos abertos</p>
     <div class="strip-mask">
       <div class="marquee" aria-hidden="true">
-        <div class="marquee-track"><span>Python</span><span>SQL</span><span>Apache Airflow</span><span>Databricks</span><span>Delta Lake</span><span>Unity Catalog</span><span>Snowflake</span><span>PostgreSQL</span><span>OCI</span><span>Qlik Cloud</span><span>Streamlit</span><span>Docker</span></div>
-        <div class="marquee-track"><span>Python</span><span>SQL</span><span>Apache Airflow</span><span>Databricks</span><span>Delta Lake</span><span>Unity Catalog</span><span>Snowflake</span><span>PostgreSQL</span><span>OCI</span><span>Qlik Cloud</span><span>Streamlit</span><span>Docker</span></div>
+        <div class="marquee-track"><span>Python</span><span>SQL</span><span>PySpark</span><span>Apache Airflow</span><span>Databricks</span><span>Lakeflow</span><span>Delta Lake</span><span>Unity Catalog</span><span>Oracle</span><span>Snowflake</span><span>PostgreSQL</span><span>OCI</span><span>Qlik Cloud</span><span>Power BI</span><span>Streamlit</span><span>Docker</span></div>
+        <div class="marquee-track"><span>Python</span><span>SQL</span><span>PySpark</span><span>Apache Airflow</span><span>Databricks</span><span>Lakeflow</span><span>Delta Lake</span><span>Unity Catalog</span><span>Oracle</span><span>Snowflake</span><span>PostgreSQL</span><span>OCI</span><span>Qlik Cloud</span><span>Power BI</span><span>Streamlit</span><span>Docker</span></div>
       </div>
     </div>
   </section>
@@ -556,50 +557,54 @@ a{color:inherit}
     <div class="section-head rv">
       <p class="eyebrow">Atuação profissional · Saúde suplementar</p>
       <h2>O que faço quando o pipeline é de produção</h2>
-      <p>Da migração de sistemas legados para o Tasy até um lakehouse em Databricks — mantendo os indicadores estratégicos da operadora e da rede própria no ar durante cada mudança.</p>
+      <p>Na Unimed Maceió, da migração do DW na virada para o Philips Tasy à camada de dados no Qlik Cloud e ao lakehouse em Databricks — mantendo os indicadores estratégicos da operadora e dos serviços próprios no ar durante cada mudança.</p>
     </div>
 
     <div class="journey">
 
       <article class="step glass rv">
         <div>
-          <div class="step-tag"><span class="step-num">01</span><span class="eyebrow">Operadora · Migração do DW</span></div>
-          <h3>Virada do ERP para o Tasy</h3>
-          <p>Conduzi a <strong>migração do data warehouse</strong> na implantação do Tasy na operadora, consolidando três sistemas legados — SABIUS, SMART e Pirâmide. Remapeamento de fontes e regras com todos os de-paras, validação cruzada contra o histórico e cutover coordenado com as áreas.</p>
-          <p>Os <strong>indicadores estratégicos</strong> de receita, despesa, contas médicas, regulação e gestão de rede seguiram disponíveis para as diretorias, e estruturei o acompanhamento pós-virada para medir a qualidade da implantação.</p>
+          <div class="step-tag"><span class="step-num">01</span><span class="eyebrow">ERP · Migração do DW</span></div>
+          <h3>Migração do DW na virada do ERP</h3>
+          <p>Reconstruí o <strong>data warehouse</strong> na troca do sistema principal da operadora e dos serviços próprios — SABIUS, SMART e Pirâmide → <strong>Philips Tasy</strong>. Remapeamento de fontes e regras com todos os de-paras, validação cruzada contra o histórico e cutover coordenado com as áreas.</p>
+          <p>Estendi a migração aos <strong>serviços próprios</strong> — hospitais, laboratórios, terapias especiais e fisioterapia —, cada um com regras de negócio próprias, numa visão unificada com a operadora.</p>
         </div>
         <div class="marks">
-          <div class="mark glass"><div class="n">3 → 1</div><div class="l">sistemas legados consolidados no Tasy</div></div>
+          <div class="mark glass"><div class="n">3 → 1</div><div class="l">sistemas legados consolidados no Philips Tasy</div></div>
+          <div class="mark glass"><div class="n">4 frentes</div><div class="l">hospitais, laboratórios, terapias especiais e fisioterapia integrados ao DW</div></div>
           <div class="mark glass"><div class="n">100%</div><div class="l">dos indicadores estratégicos mantidos na virada, sem indisponibilidade percebida</div></div>
         </div>
       </article>
 
       <article class="step glass rv">
         <div>
-          <div class="step-tag"><span class="step-num">02</span><span class="eyebrow">Rede própria · Data marts</span></div>
-          <h3>Expansão para os serviços próprios</h3>
-          <p>Repliquei o método na implantação do Tasy nos <strong>serviços próprios</strong>: hospitais, laboratórios, terapias especiais e fisioterapia, cada um com regras de negócio próprias, migrados para data marts no DW.</p>
-          <p>Resultado: uma <strong>visão unificada entre operadora e rede própria</strong>, na mesma base e com as mesmas regras.</p>
+          <div class="step-tag"><span class="step-num">02</span><span class="eyebrow">Analytics · QlikView → Qlik Cloud</span></div>
+          <h3>Migração da camada de dados para o Qlik Cloud</h3>
+          <p>Conduzi a <strong>migração da camada de dados</strong> do QlikView para o Qlik Cloud, convertendo os QVWs de carga em <strong>scripts nativos</strong> que geram os QVDs dentro do próprio Qlik Cloud.</p>
+          <p>Organizei a plataforma com <strong>espaços por fronteira de permissão</strong>, padrão de nomes e controle de acesso — e os aplicativos seguiram vivos para os setores que dependem deles.</p>
         </div>
         <div class="marks">
-          <div class="mark glass"><div class="n">4 frentes</div><div class="l">hospitais, laboratórios, terapias especiais e fisioterapia integrados ao DW</div></div>
-          <div class="mark glass"><div class="n">1 visão</div><div class="l">operadora e rede própria no mesmo data warehouse</div></div>
+          <div class="mark glass"><div class="n">189</div><div class="l">aplicativos mantidos vivos na migração</div></div>
+          <div class="mark glass"><div class="n">7 setores</div><div class="l">usando os aplicativos no dia a dia</div></div>
+          <div class="mark glass"><div class="n">7 mil+</div><div class="l">sessões a cada 90 dias</div></div>
         </div>
       </article>
 
       <article class="step step-now glass rv">
         <div>
           <div class="step-tag"><span class="step-num">03</span><span class="eyebrow">Lakehouse · Databricks</span></div>
-          <h3>Implantação do Databricks de ponta a ponta</h3>
-          <p>Todas as camadas rodam no Databricks — da integração do ERP até a bronze e, dali, prata e ouro em <strong>Delta Lake com Unity Catalog</strong>, orquestradas por <strong>Databricks Jobs</strong>, concentrando processamento, orquestração e governança numa única plataforma, sem Airflow.</p>
+          <h3>Implantação do Lakehouse Databricks</h3>
+          <p>Sou o <strong>responsável técnico</strong> pela implantação, que centraliza os dados do ERP, tira a carga analítica da base de produção e prepara a cooperativa para BI e ciência de dados.</p>
+          <p>Ingestão com <strong>Lakeflow Connect</strong>, transformação em <strong>Spark Declarative Pipelines</strong> sobre <strong>Delta Lake</strong> e <strong>Unity Catalog</strong> em arquitetura medalhão, orquestração com <strong>Lakeflow Jobs</strong> e deploy entre ambientes com <strong>Databricks Asset Bundles e CI/CD</strong>.</p>
           <p>A base veio da <strong>reestruturação da área de dados</strong>: encontrei fluxos paralelos sem governança, painéis conectados direto no banco transacional e nenhum responsável definido por domínio, e reorganizei tudo em uma <strong>arquitetura medalhão sobre PostgreSQL</strong>, orquestrada por Airflow com SLA e alertas, com a camada gold entregue em Parquet, um arquivo por painel.</p>
           <p>Junto com a implantação, faço a <strong>revisão de todo o processo</strong>: fontes, regras de transformação, governança e monitoramento.</p>
         </div>
         <div>
           <span class="pill glass"><span class="pulse"></span>Em andamento · 2026</span>
           <div class="chips step-chips">
-            <span class="chip">Databricks</span><span class="chip">Delta Lake</span>
-            <span class="chip">Unity Catalog</span><span class="chip">Databricks Jobs</span>
+            <span class="chip">Lakeflow Connect</span><span class="chip">Declarative Pipelines</span>
+            <span class="chip">Delta Lake</span><span class="chip">Unity Catalog</span>
+            <span class="chip">Lakeflow Jobs</span><span class="chip">Asset Bundles</span>
           </div>
           <p class="marks-label">Resultados da reestruturação</p>
           <div class="marks">
@@ -638,13 +643,29 @@ a{color:inherit}
       </div>
     </div>
     <div class="table">
-      <div class="trow"><span class="mono">Linguagens</span><div class="vals"><span>Python</span><span>SQL</span><span>Bash</span></div></div>
-      <div class="trow"><span class="mono">Orquestração</span><div class="vals"><span>Apache Airflow</span><span>Databricks Jobs</span><span>cron</span></div></div>
-      <div class="trow"><span class="mono">Armazenamento</span><div class="vals"><span>PostgreSQL</span><span>Delta Lake</span><span>Snowflake</span><span>Parquet</span><span>OCI Object Storage</span></div></div>
+      <div class="trow"><span class="mono">Linguagens</span><div class="vals"><span>Python</span><span>SQL</span><span>PySpark / Spark SQL</span><span>PL/SQL</span><span>Bash</span></div></div>
+      <div class="trow"><span class="mono">Ingestão &amp; transformação</span><div class="vals"><span>Lakeflow Connect</span><span>Spark Declarative Pipelines</span></div></div>
+      <div class="trow"><span class="mono">Orquestração</span><div class="vals"><span>Lakeflow Jobs</span><span>Apache Airflow</span><span>cron</span></div></div>
+      <div class="trow"><span class="mono">Armazenamento</span><div class="vals"><span>Oracle (PL/SQL)</span><span>PostgreSQL</span><span>Delta Lake</span><span>Snowflake</span><span>Parquet</span><span>OCI Object Storage</span></div></div>
       <div class="trow"><span class="mono">Governança</span><div class="vals"><span>Unity Catalog</span><span>DAMA-DMBOK</span><span>dicionário de dados</span></div></div>
-      <div class="trow"><span class="mono">Analytics</span><div class="vals"><span>Qlik Cloud</span><span>Streamlit</span><span>BI corporativo</span></div></div>
-      <div class="trow"><span class="mono">Infra &amp; DevOps</span><div class="vals"><span>Docker</span><span>WSL2 / Ubuntu</span><span>Git</span><span>uv</span><span>OCI Compute</span></div></div>
-      <div class="trow soon"><span class="mono"><span class="pulse"></span>Próximo</span><div class="vals"><span>PySpark</span><span>Data Mesh</span><span>MLflow</span><span>streaming</span></div></div>
+      <div class="trow"><span class="mono">Analytics</span><div class="vals"><span>Qlik Cloud</span><span>Qlik Sense</span><span>QlikView</span><span>Power BI</span><span>Streamlit</span><span>BI corporativo</span></div></div>
+      <div class="trow"><span class="mono">Infra &amp; DevOps</span><div class="vals"><span>Databricks Asset Bundles</span><span>CI/CD</span><span>Docker</span><span>WSL2 / Ubuntu</span><span>Git</span><span>uv</span><span>OCI Compute</span></div></div>
+      <div class="trow soon"><span class="mono"><span class="pulse"></span>Próximo</span><div class="vals"><span>Data Mesh</span><span>streaming</span></div></div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section class="section wrap" id="formacao">
+    <div class="section-head">
+      <div>
+        <p class="mono eyebrow">Formação</p>
+        <h2>Formação.</h2>
+      </div>
+    </div>
+    <div class="table">
+      <div class="trow"><span class="mono">Pós-graduação</span><div class="vals"><span>Inteligência Artificial e Ciência de Dados</span></div></div>
+      <div class="trow"><span class="mono">Pós-graduação</span><div class="vals"><span>BI, Big Data e Analytics</span></div></div>
+      <div class="trow"><span class="mono">Graduação</span><div class="vals"><span>Análise e Desenvolvimento de Sistemas</span></div></div>
     </div>
   </section>
 
