@@ -180,27 +180,77 @@ a{color:inherit}
 .card{border:1px solid var(--carbon);border-radius:var(--r-card);padding:24px;transition:border-color var(--t)}
 .card:hover{border-color:var(--stroke)}
 
-/* projetos */
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-@media (max-width:900px){ .cases{grid-template-columns:1fr} }
-.case{display:flex;flex-direction:column}
-.case h3{font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.031em;margin:24px 0 0;color:var(--bone)}
-.case-sub{margin:16px 0 0;color:var(--granite)}
-.route{
-  margin:24px 0 0;padding:12px 14px;border-radius:var(--r-sm);background:var(--carbon);
-  color:var(--stone);overflow-x:auto;white-space:nowrap;
+/* projetos: pirâmide de referência + cartões laterais */
+.pmap{
+  --c-ref:#a99cf5;--c-btc:#e2a868;--c-ans:#7cc39a;
+  --gap:28px;--over:120px;--half:calc((100cqi - 2 * var(--gap)) * .2436);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);
+  column-gap:var(--gap);align-items:stretch;
 }
-.route b{font-weight:400;color:var(--bone)}
-.route i{font-style:normal;color:var(--graphite);margin-inline:6px}
-.points{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:16px}
-.points li{font-size:14px;line-height:1.43;color:var(--granite);padding-left:16px;position:relative}
-.points li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:1px;background:var(--graphite)}
-.points b{font-weight:400;color:var(--bone)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
-.tags span{padding:6px 8px;border:1px solid var(--carbon);border-radius:var(--r-sm);color:var(--stone)}
-.case-links{display:flex;flex-direction:column;margin-top:auto;padding-top:32px}
-.case-links .ghost{justify-content:space-between}
-.case-links .ghost .sub{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;color:var(--granite);margin-left:auto}
+.projetos-map{container-type:inline-size}
+.pside{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pyr{position:relative;z-index:2;align-self:center;width:100%;aspect-ratio:10/11;container-type:inline-size}
+
+/* níveis: recortes de um mesmo triângulo, então as laterais seguem alinhadas */
+.tier{
+  position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  text-align:center;color:#fff;text-decoration:none;transition:filter var(--t);
+}
+a.tier:hover{filter:brightness(1.12) saturate(1.05)}
+.tier-ref{top:0;height:37%;padding:0 30% 3.5%;clip-path:polygon(50% 0,68.5% 100%,31.5% 100%);
+  background:linear-gradient(90deg,#7b6be0 0%,#5f4fc8 50%,#4a3a9e 50%,#3f3189 100%)}
+.tier-btc,.tier-ans{top:38.5%;height:30.5%;padding-bottom:3.2%}
+.tier-btc{padding-left:17%;padding-right:51%;clip-path:polygon(30.75% 0,49.6% 0,49.6% 100%,15.5% 100%);
+  background:linear-gradient(90deg,#d9a062 20%,#bf8040 50%)}
+.tier-ans{padding-left:51%;padding-right:17%;clip-path:polygon(50.4% 0,69.25% 0,84.5% 100%,50.4% 100%);
+  background:linear-gradient(90deg,#3c8a62 50%,#2a6a4b 80%)}
+.tier-base{top:70.5%;height:29.5%;justify-content:center;padding:2% 17% 0;clip-path:polygon(14.75% 0,85.25% 0,100% 100%,0 100%);
+  background:linear-gradient(90deg,#8a95a3 0%,#77828f 50%,#5e6873 50%,#545d67 100%)}
+.tier-k{font-family:var(--mono);font-size:clamp(9px,2cqi,11px);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:2.2cqi}
+.tier-t{font-size:clamp(14px,3.9cqi,22px);font-weight:500;line-height:1.12;letter-spacing:-.02em}
+.tier-s{font-size:clamp(9px,2.3cqi,13px);opacity:.85;margin-top:1.8cqi;white-space:nowrap}
+.tier-base p{margin:0;font-size:clamp(10px,2.45cqi,13px);line-height:1.6;opacity:.92;text-wrap:balance}
+
+/* cartões laterais */
+.pcard{
+  position:relative;padding:18px 20px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid var(--lg-edge);border-left:3px solid var(--c);box-shadow:var(--lg-rim);
+}
+.pcard.ref{--c:var(--c-ref)}.pcard.btc{--c:var(--c-btc)}.pcard.ans{--c:var(--c-ans)}
+.pside-r .pcard{border-left-width:1px;border-right:3px solid var(--c)}
+.pside-l .ref{margin-right:calc(-1 * var(--over))}
+.pside-r .ref{margin-left:calc(-1 * var(--over))}
+.pcard h3{margin:0 0 12px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.pcard ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.pcard li{position:relative;padding-left:14px;font-size:13px;line-height:1.45;color:var(--granite)}
+.pcard li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--c);opacity:.7}
+.pcard b{font-weight:500;color:var(--bone)}
+.plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.plinks a{
+  font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--stone);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:color var(--t),border-color var(--t);
+}
+.plinks a:hover{color:var(--chalk);border-color:var(--c)}
+/* conectores: passam por trás da pirâmide e aparecem só até a borda dela */
+.pcard::after,.pcard::before{content:"";position:absolute;top:var(--cy,50%);pointer-events:none}
+.pcard::after{width:calc(var(--half) + var(--gap));border-top:1px dashed var(--c);opacity:.75}
+.pcard::before{width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--canvas);border:1px solid var(--c);z-index:1}
+.pside-l .pcard::after{left:100%}.pside-l .pcard::before{right:-4px}
+.pside-r .pcard::after{right:100%}.pside-r .pcard::before{left:-4px}
+.pcard.ref::after{width:calc(var(--half) + var(--gap) - var(--over))}
+.pcard.btc,.pcard.ans{--cy:32%}
+
+@media (max-width:1040px){
+  .pmap{grid-template-columns:1fr 1fr;gap:20px}
+  .pside{display:contents}
+  .pyr{grid-column:1/-1;order:0;max-width:460px;margin:0 auto 12px}
+  .pcard.ref{order:1}.pcard.btc,.pcard.ans{order:2}
+  .pside-l .ref,.pside-r .ref{margin:0}
+  .pside-r .pcard{border-right-width:1px;border-left:3px solid var(--c)}
+  .pcard::after,.pcard::before{display:none}
+}
+@media (max-width:640px){ .pmap{grid-template-columns:1fr} }
 
 /* atuação */
 .work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
@@ -509,47 +559,83 @@ a{color:inherit}
     <div class="section-head">
       <div>
         <p class="mono eyebrow">Projetos abertos</p>
-        <h2>Dois pipelines completos, com código e dados públicos.</h2>
+        <h2>Três projetos públicos que se complementam.</h2>
       </div>
-      <p>Não são exercícios de tutorial: ingerem dados reais, rodam sozinhos e têm governança, documentação e observabilidade.</p>
+      <p>No topo, o projeto de referência, com a plataforma completa. Abaixo, dois projetos que aprofundam o que ele não cobre: orquestração e BI de um lado, nuvem e infraestrutura do outro.</p>
     </div>
 
-    <div class="cases">
-      <article class="case card">
-        <p class="mono eyebrow"><span class="pulse ok"></span>Lakehouse · Databricks</p>
-        <h3>Blockwatch — mercado de Bitcoin em tempo quase real</h3>
-        <p class="case-sub">Candles diários de BTC/USDT saindo da Binance e chegando num painel com IA generativa, passando por três camadas de tratamento no caminho.</p>
-        <p class="route mono"><b>Binance</b><i>→</i><b>Airflow</b><i>→</i>bronze<i>→</i>silver<i>→</i>gold<i>→</i><b>Qlik Cloud</b></p>
-        <ul class="points">
-          <li><b>Ingestão orquestrada:</b> Airflow self-hosted em Docker, com git-sync — todo push no repositório é detectado sozinho, sem deploy manual.</li>
-          <li><b>Atualização por evento:</b> silver e gold disparam quando a bronze recebe dados novos, não em horário fixo torcendo para o dado já estar lá.</li>
-          <li><b>Observabilidade:</b> um painel próprio acompanha volume processado e duração de cada carga, lendo o histórico nativo do Delta.</li>
-          <li><b>Documentação viva:</b> o glossário de indicadores é uma tabela na gold — documentar no Databricks já reflete no dashboard.</li>
-        </ul>
-        <div class="tags mono"><span>Python</span><span>Airflow</span><span>Docker</span><span>Databricks</span><span>Delta Lake</span><span>Unity Catalog</span><span>Qlik Cloud</span></div>
-        <div class="case-links">
-          <a class="ghost" href="https://github.com/DalissonSilva/lakehouse-bitcoin" target="_blank" rel="noopener">Ver o repositório <span class="sub">lakehouse-bitcoin</span><span class="ar" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+    <div class="projetos-map"><div class="pmap">
+      <div class="pside pside-l">
+        <article class="pcard ref">
+          <h3>Referência · o que entrega</h3>
+          <ul>
+            <li><b>962 mi de linhas</b> reconciliadas da origem ao painel</li>
+            <li>Todas as operadoras do país, 27 UFs, mensal desde 05/2021</li>
+            <li><b>dev e prd separados</b>, produção como service principal, acesso por grupo</li>
+            <li><b>Custo da plataforma medido</b> e documentado</li>
+          </ul>
+          <div class="plinks"><a href="https://github.com/DalissonSilva/lakehouse-saude-databricks" target="_blank" rel="noopener">lakehouse-saude-databricks ↗</a></div>
+        </article>
+        <article class="pcard btc">
+          <h3>Bitcoin · orquestração e BI</h3>
+          <ul>
+            <li><b>Apache Airflow self-hosted em Docker</b> Compose, deploy automático por git-sync</li>
+            <li>Ingestão incremental de hora em hora da API da Binance, em Python</li>
+            <li>Databricks Jobs disparados por <b>atualização de tabela</b>, sem cron</li>
+            <li><b>Qlik Cloud</b> com Qlik Answers (IA generativa), layout desenhado no <b>Figma</b></li>
+            <li>Ambiente em WSL2/Ubuntu com <b>uv</b></li>
+          </ul>
+          <div class="plinks"><a href="https://github.com/DalissonSilva/lakehouse-bitcoin" target="_blank" rel="noopener">lakehouse-bitcoin ↗</a></div>
+        </article>
+      </div>
 
-      <article class="case card">
-        <p class="mono eyebrow"><span class="pulse ok"></span>Data Lake · OCI + Snowflake</p>
-        <h3>Beneficiários de saúde suplementar em Alagoas</h3>
-        <p class="case-sub">85 competências de dados abertos da ANS — de abril/2019 a abril/2026 — transformadas num dashboard público que qualquer pessoa pode abrir.</p>
-        <p class="route mono"><b>ANS</b><i>→</i><b>VM OCI</b><i>→</i>bronze<i>→</i>silver<i>→</i>gold<i>→</i><b>Streamlit</b></p>
-        <ul class="points">
-          <li><b>Infraestrutura de verdade:</b> a ingestão roda dentro de uma VM Compute da OCI, autenticada por Instance Principal — nenhuma chave de API no código.</li>
-          <li><b>Governança auditável:</b> cada carga é registrada num Autonomous Database com status, volume e janela de execução.</li>
-          <li><b>Indicadores com dono:</b> catálogo no padrão DAMA-DMBOK — regra de cálculo, nível e responsável, publicados dentro do próprio painel.</li>
-          <li><b>Entrega sem dependência:</b> a camada gold é exportada em Parquet público, então o dashboard roda sem conexão com o data warehouse.</li>
-        </ul>
-        <div class="tags mono"><span>Python</span><span>OCI Compute</span><span>Object Storage</span><span>Autonomous DB</span><span>Snowflake</span><span>Streamlit</span></div>
-        <div class="case-links">
-          <a class="ghost" href="https://dashboard-ans-al.streamlit.app" target="_blank" rel="noopener">Abrir o dashboard ao vivo <span class="sub">streamlit.app</span><span class="ar" aria-hidden="true">↗</span></a>
-          <a class="ghost" href="https://github.com/DalissonSilva/datalake-dashboard-ans" target="_blank" rel="noopener">Ver o repositório <span class="sub">datalake-dashboard-ans</span><span class="ar" aria-hidden="true">↗</span></a>
+      <div class="pyr">
+        <a class="tier tier-ref" href="https://github.com/DalissonSilva/lakehouse-saude-databricks" target="_blank" rel="noopener" aria-label="Lakehouse Saúde · ANS: Databricks ponta a ponta (repositório)">
+          <span class="tier-k">Referência</span>
+          <span class="tier-t">Lakehouse<br />Saúde · ANS</span>
+          <span class="tier-s">Databricks ponta a ponta</span>
+        </a>
+        <a class="tier tier-btc" href="https://github.com/DalissonSilva/lakehouse-bitcoin" target="_blank" rel="noopener" aria-label="Lakehouse Bitcoin: Airflow, Docker e Qlik (repositório)">
+          <span class="tier-t">Lakehouse<br />Bitcoin</span>
+          <span class="tier-s">Airflow · Docker · Qlik</span>
+        </a>
+        <a class="tier tier-ans" href="https://github.com/DalissonSilva/datalake-dashboard-ans" target="_blank" rel="noopener" aria-label="Data Lake ANS: OCI, Snowflake e Streamlit (repositório)">
+          <span class="tier-t">Data Lake<br />ANS</span>
+          <span class="tier-s">OCI · Snowflake · Streamlit</span>
+        </a>
+        <div class="tier tier-base">
+          <span class="tier-k">Fundamentos comuns aos três</span>
+          <p>Arquitetura medalhão · Governança de indicadores com ficha técnica · Glossário no próprio painel · Linhagem e comentários de coluna · Observabilidade da carga · Tudo versionado no Git · Dados públicos reais</p>
         </div>
-      </article>
-    </div>
+      </div>
+
+      <div class="pside pside-r">
+        <article class="pcard ref">
+          <h3>Referência · stack Databricks</h3>
+          <ul>
+            <li><b>Unity Catalog</b> e Spark Declarative Pipelines</li>
+            <li><b>Metric views</b> como camada semântica única: uma regra, um dono</li>
+            <li><b>Dashboard AI/BI e Genie</b> sobre a mesma camada</li>
+            <li><b>Asset Bundles</b> e PR → CI → CD no GitHub Actions, com testes</li>
+          </ul>
+          <div class="plinks"><a href="https://github.com/DalissonSilva/lakehouse-saude-databricks" target="_blank" rel="noopener">lakehouse-saude-databricks ↗</a></div>
+        </article>
+        <article class="pcard ans">
+          <h3>ANS · nuvem e infraestrutura</h3>
+          <ul>
+            <li><b>VM provisionada na Oracle Cloud (OCI)</b>, Python agendado por cron</li>
+            <li><b>Instance Principal</b>: nenhuma chave de API no código</li>
+            <li>Data lake no <b>OCI Object Storage</b>, Parquet com partição Hive</li>
+            <li><b>Snowflake</b> como DW: COPY INTO, bronze, silver e gold</li>
+            <li><b>Oracle Autonomous Database</b> registrando cada carga; dashboard <b>Streamlit</b> no ar</li>
+          </ul>
+          <div class="plinks">
+            <a href="https://github.com/DalissonSilva/datalake-dashboard-ans" target="_blank" rel="noopener">datalake-dashboard-ans ↗</a>
+            <a href="https://dashboard-ans-al.streamlit.app" target="_blank" rel="noopener">dashboard ao vivo ↗</a>
+          </div>
+        </article>
+      </div>
+    </div></div>
   </section>
 
   <!-- ATUAÇÃO -->
